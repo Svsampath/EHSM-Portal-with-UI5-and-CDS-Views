@@ -1,0 +1,53 @@
+<mvc:View controllerName="EHSM_PORTAL.controller.IncidentManagement" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m">
+	<Page showHeader="true" title="Incident Management" showNavButton="true" navButtonPress="onNavBack">
+		<content>
+			<VBox>
+				<Title text="Safety Incidents" level="H2" />
+				<Table id="incidentTable" items="{/incidents}" growing="true" growingThreshold="50">
+					<headerToolbar>
+						<Toolbar>
+							<Title text="Incident Records" level="H3" />
+							<ToolbarSpacer />
+							<SearchField id="searchField" placeholder="Search by ID or Title" width="20rem" liveChange="onSearch" />
+							<Button text="Refresh" icon="sap-icon://refresh" press="onRefresh" />
+						</Toolbar>
+					</headerToolbar>
+					<columns>
+						<Column>
+							<Text text="Incident ID" />
+						</Column>
+						<Column>
+							<Text text="Title" />
+						</Column>
+						<Column>
+							<Text text="Status" />
+						</Column>
+						<Column>
+							<Text text="Category" />
+						</Column>
+						<Column>
+							<Text text="Location" />
+						</Column>
+						<Column>
+							<Text text="Created By" />
+						</Column>
+						<Column>
+							<Text text="Created On" />
+						</Column>
+					</columns>
+					<items>
+						<ColumnListItem>
+							<Text text="{id}" />
+							<Text text="{title}" />
+							<Text text="{inc_rec_status}" />
+							<Text text="{incident_cat}" />
+							<Text text="{location}" />
+							<Text text="{created_by}" />
+							<Text text="{path: 'created_on', type: 'sap.ui.model.odata.type.DateTime', formatOptions: {style: 'short'}}" />
+						</ColumnListItem>
+					</items>
+				</Table>
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

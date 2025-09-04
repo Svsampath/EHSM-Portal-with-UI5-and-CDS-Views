@@ -1,0 +1,38 @@
+<mvc:View controllerName="EHSM_PORTAL.controller.Dashboard" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout">
+	<Page showHeader="true" title="Safety Management Portal" showNavButton="false">
+		<customHeader>
+			<Bar>
+				<contentLeft>
+					<Title text="Safety Management Portal" />
+				</contentLeft>
+				<contentRight>
+					<Text text="Welcome, {/user/empId}" />
+					<Button icon="sap-icon://log" text="Logout" press="onLogout" type="Transparent" />
+				</contentRight>
+			</Bar>
+		</customHeader>
+		
+		<content>
+			<VBox alignItems="Center">
+				<Title text="Environmental Health &amp; Safety Management" level="H3" />
+				<Text text="Select a module to begin:" />
+				
+				<HBox alignItems="Center" justifyContent="Center">
+					<StandardTile 
+						id="incidentTile"
+						title="Incident Management" 
+						info="Manage Safety Incidents" 
+						icon="sap-icon://alert" 
+						press="onIncidentTilePress" />
+					
+					<StandardTile 
+						id="riskTile"
+						title="Risk Management" 
+						info="Manage Safety Risks" 
+						icon="sap-icon://warning" 
+						press="onRiskTilePress" />
+				</HBox>
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>

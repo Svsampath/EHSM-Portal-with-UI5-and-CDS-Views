@@ -1,0 +1,49 @@
+<mvc:View controllerName="EHSM_PORTAL.controller.RiskManagement" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m">
+	<Page showHeader="true" title="Risk Management" showNavButton="true" navButtonPress="onNavBack">
+		<content>
+			<VBox>
+				<Title text="Risk Management" level="H2" />
+				<Table id="riskTable" items="{/risks}" growing="true" growingThreshold="50">
+					<headerToolbar>
+						<Toolbar>
+							<Title text="Risk Assessment Records" level="H3" />
+							<ToolbarSpacer />
+							<SearchField id="searchField" placeholder="Search by Risk Key or Team Member" width="20rem" liveChange="onSearch" />
+							<Button text="Refresh" icon="sap-icon://refresh" press="onRefresh" />
+						</Toolbar>
+					</headerToolbar>
+					<columns>
+						<Column>
+							<Text text="Risk Key" />
+						</Column>
+						<Column>
+							<Text text="Team Member" />
+						</Column>
+						<Column>
+							<Text text="Role" />
+						</Column>
+						<Column>
+							<Text text="Regulation" />
+						</Column>
+						<Column>
+							<Text text="Created By" />
+						</Column>
+						<Column>
+							<Text text="Created On" />
+						</Column>
+					</columns>
+					<items>
+						<ColumnListItem>
+							<Text text="{risk_key_ref}" />
+							<Text text="{asmt_team_member}" />
+							<Text text="{role}" />
+							<Text text="{regulation}" />
+							<Text text="{created_by}" />
+							<Text text="{path: 'created_on_at', type: 'sap.ui.model.odata.type.DateTime', formatOptions: {style: 'short'}}" />
+						</ColumnListItem>
+					</items>
+				</Table>
+			</VBox>
+		</content>
+	</Page>
+</mvc:View>
